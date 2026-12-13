@@ -1,0 +1,42 @@
+---
+title: "Foundation Models for Dengue Forecasting"
+subtitle: ""
+
+author:
+  - name: "Thiyanga S. Talagala"
+    affiliations:
+      - name: "Department of Statistics, Faculty of Applied Sciences"
+
+institute: |
+  Statistics and Information Technology Track - ICSSL 2026
+
+date: "17 December 2026"
+
+format:
+  revealjs:
+    theme:
+      - default
+      - custom.scss
+    width: 1280
+    height: 720
+    margin: 0.05
+    center: true
+    slide-number: true
+    show-slide-number: all
+    transition: fade
+    background-transition: fade
+    controls: true
+    progress: true
+    hash: true
+    navigation-mode: linear
+    footer: "ICSSL 2026 | Thiyanga S. Talagala, PhD"
+    title-slide-attributes:
+      data-background-color: "#081d58"
+    auto-stretch: true
+
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
