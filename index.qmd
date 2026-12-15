@@ -237,3 +237,44 @@ ggplot() +
     plot.margin = margin(0, 0, 0, 0)
   )
 ```
+
+# {background-image="map7.png" background-size="contain" background-repeat="no-repeat" background-position="center"}
+
+
+
+# {background-image="map8.png" background-size="contain" background-repeat="no-repeat" background-position="center"}
+
+# {background-image="we.png" background-size="contain" background-repeat="no-repeat" background-position="center"}
+
+# {.full-slide-statement} 
+There is no centralised repository for accessing tidy dengue data.
+
+
+
+# `denguedatahub` R package
+
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+```{r}
+#| echo: true
+#pak::pak("thiyangt/denguedatahub")
+#install.packages("denguedatahub")
+library(denguedatahub)
+srilanka_weekly_data
+```
+
+:::
+
+::: {.column width="40%"}
+
+![](logo.png)
+
+:::
+::::
+
+# {background-image="cover.png" background-size="contain" background-repeat="no-repeat" background-position="center"}
+
+### https://thiyangt.github.io/denguedatahubweb/
