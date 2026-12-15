@@ -205,3 +205,35 @@ A quiet year globally, a loud year locally.
 
 
 #  {background-image="Journey.png" background-size="contain"}
+
+# {background-image="data.png" background-size="contain"}
+
+```{r}
+library(ggplot2)
+
+ggplot() +
+  annotate(
+    "text",
+    x = 0.5, y = 0.5,
+    label = "DATA",
+    colour = "white",
+    size = 20,
+    fontface = "bold"
+  ) +
+  coord_cartesian(
+    xlim = c(0, 1),
+    ylim = c(0, 1)
+  ) +
+  theme_void() +
+  theme(
+    plot.background = element_rect(
+      fill = "black",
+      colour = "black"
+    ),
+    panel.background = element_rect(
+      fill = "black",
+      colour = "black"
+    ),
+    plot.margin = margin(0, 0, 0, 0)
+  )
+```
