@@ -1,22 +1,153 @@
 /*-- scss:rules --*/
-
-.reveal .title {
+/* Title slide only */
+.reveal .title-slide .title {
   color: #F4A261 !important;
   font-weight: 700;
 }
 
-.reveal .subtitle {
+.reveal .title-slide .subtitle {
   color: #FFFFFF !important;
 }
 
-.reveal .quarto-title-author-name {
+.reveal .title-slide .quarto-title-author-name {
   color: #FFFFFF !important;
 }
 
-.reveal .quarto-title-affiliation {
+.reveal .title-slide .quarto-title-affiliation {
   color: #E0EDE8 !important;
 }
 
-.reveal .quarto-title-meta {
+.reveal .title-slide .quarto-title-meta {
   color: #FFFFFF !important;
+}
+
+/*-- Presentation heading styles --*/
+
+/* Level 1 headings */
+.reveal h1 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  font-weight: 800 !important;
+  text-align: left;
+  padding: 15px 25px;
+  margin: 0;
+  z-index: 1000;
+}
+
+/* Level 2 headings */
+.reveal h2 {
+  font-weight: 700 !important;
+}
+
+/* Level 3 headings */
+.reveal h3 {
+  font-weight: 700 !important;
+}
+
+/* General heading appearance */
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4 {
+  line-height: 1.2;
+}
+
+/* Add space below the fixed heading */
+.reveal .slides section {
+  padding-top: 0.5em;
+}
+
+.yellow-highlight {
+  background-color: #FFF176;
+  color: #333333;
+  font-size: 1.8em;
+  font-weight: 800;
+  text-align: center;
+  padding: 18px;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+
+
+/* Start all slides from the top */
+.reveal .slides section {
+  text-align: left;
+  top: 0 !important;
+  height: 100%;
+  padding-top: 30px !important;
+  box-sizing: border-box;
+}
+
+/* H1 headings: top aligned and bold */
+.reveal h1 {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  width: 100%;
+  font-size: 1.5em !important;
+  font-weight: 800 !important;
+  line-height: 1.2;
+  margin: 3px 3px 35px 3px !important;
+  padding: 0 !important;
+  text-align: left;
+}
+
+/* H2 and H3 */
+.reveal h2,
+.reveal h3 {
+  font-weight: 700 !important;
+}
+
+/* Prevent vertical centering */
+.reveal .slides section {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start !important;
+}
+
+.reveal h1 {
+  color: #17695F !important;
+  font-weight: 800 !important;
+}
+
+
+.reveal table th:first-child,
+.reveal table td:first-child {
+  color: #E67E22 !important;
+  font-weight: 800 !important;
+}
+
+/*-- Title slide only: centre content vertically and horizontally --*/
+/* These rules come last and are scoped to .title-slide, so they
+   override the global top-aligned slide rules above without
+   affecting any other slide. */
+.reveal .slides section#title-slide,
+.reveal .slides section.title-slide {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+  height: 100% !important;
+  padding-top: 0 !important;
+}
+
+.reveal .slides section#title-slide h1.title,
+.reveal .slides section.title-slide h1.title {
+  text-align: center !important;
+  color: #F4A261 !important;
+  font-weight: 800 !important;
+  margin: 0 0 0.5em 0 !important;
+}
+
+/* Keep subtitle, author and affiliation centred too */
+.reveal .slides section#title-slide .subtitle,
+.reveal .slides section#title-slide .quarto-title-authors,
+.reveal .slides section#title-slide .quarto-title-meta,
+.reveal .slides section#title-slide .quarto-title-affiliation,
+.reveal .slides section#title-slide .institute,
+.reveal .slides section#title-slide .date {
+  text-align: center !important;
 }
