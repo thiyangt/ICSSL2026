@@ -283,3 +283,23 @@ srilanka_weekly_data
 
 # {background-image="plot.png" background-size="contain"}
 
+#
+
+```{r}
+ggplot(srilanka_weekly_data, aes(x = week, y = cases, group = district)) +
+  geom_line(
+    data = subset(srilanka_weekly_data, district != "Colombo"),
+    colour = "white",
+    linewidth = 0.4,
+    alpha = 0.7
+  ) +
+  geom_line(
+    data = subset(srilanka_weekly_data, district == "Colombo"),
+    colour = "#E76F51"
+  ) +
+  theme_minimal() +
+  labs(
+    x = "Week",
+    y = "Dengue cases"
+  )
+```
