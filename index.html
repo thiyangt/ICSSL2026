@@ -146,10 +146,36 @@ Thiyanga S. Talagala
 
   <p class="date">2026-12-17</p>
 </section>
-<section class="slide level2 center">
-
+<section id="section" class="title-slide slide level1 center" data-background-image="f1.png" data-background-size="contain">
+<h1></h1>
 
 </section>
+
+<section id="section-1" class="title-slide slide level1 center" data-background-image="f2.png" data-background-size="contain">
+<h1></h1>
+
+</section>
+
+<section id="section-2" class="title-slide slide level1 center" data-background-image="f3.png" data-background-size="contain">
+<h1></h1>
+
+</section>
+
+<section id="section-3" class="title-slide slide level1 center" data-background-image="f4.png" data-background-size="contain">
+<h1></h1>
+
+</section>
+
+<section id="section-4" class="title-slide slide level1 center" data-background-image="f5.png" data-background-size="contain">
+<h1></h1>
+
+</section>
+
+<section id="section-5" class="title-slide slide level1 center">
+<h1></h1>
+
+
+<img data-src="index_files/figure-revealjs/unnamed-chunk-1-1.png" width="960" class="r-stretch"></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
@@ -365,6 +391,82 @@ Thiyanga S. Talagala
         ]
       });
     </script>
+    
+
+    <script>
+
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+
+      // slide changes (different for each slide format).
+
+      (function () {
+
+        // dispatch for htmlwidgets
+
+        function fireSlideEnter() {
+
+          const event = window.document.createEvent("Event");
+
+          event.initEvent("slideenter", true, true);
+
+          window.document.dispatchEvent(event);
+
+        }
+
+    
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+
+          fireSlideEnter();
+
+    
+
+          // dispatch for shiny
+
+          if (window.jQuery) {
+
+            if (previousSlide) {
+
+              window.jQuery(previousSlide).trigger("hidden");
+
+            }
+
+            if (currentSlide) {
+
+              window.jQuery(currentSlide).trigger("shown");
+
+            }
+
+          }
+
+        }
+
+    
+
+        // hookup for slidy
+
+        if (window.w3c_slidy) {
+
+          window.w3c_slidy.add_observer(function (slide_num) {
+
+            // slide_num starts at position 1
+
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+
+          });
+
+        }
+
+    
+
+      })();
+
+    </script>
+
+    
+
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
