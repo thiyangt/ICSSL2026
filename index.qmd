@@ -278,3 +278,8 @@ srilanka_weekly_data
 # {background-image="cover.png" background-size="contain" background-repeat="no-repeat" background-position="center"}
 
 ### https://thiyangt.github.io/denguedatahubweb/
+
+#  {background-image="Journey.png" background-size="contain"}
+
+# {background-image="plot.png" background-size="contain"}
+
