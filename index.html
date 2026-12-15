@@ -384,8 +384,21 @@ Thiyanga S. Talagala
 <section id="section-16" class="title-slide slide level1 center">
 <h1></h1>
 
-
 <img data-src="index_files/figure-revealjs/unnamed-chunk-5-1.png" width="960" class="r-stretch"></section>
+
+<section id="section-17" class="title-slide slide level1 center">
+<h1></h1>
+
+</section>
+
+<section id="kandy-dengue-trend" class="title-slide slide level1 center">
+<h1>Kandy dengue trend</h1>
+<p>#| echo: false #| warning: false #| message: false #| fig-width: 12 #| fig-height: 6 #| fig-align: center</p>
+<p>library(ggplot2) library(dplyr)</p>
+<p>plot_data &lt;- srilanka_weekly_data |&gt; mutate( week_date = as.Date(start.date, format = “%m/%d/%Y”) )</p>
+<p>ggplot(plot_data, aes(x = week_date, y = cases, group = district)) + geom_line( data = filter(plot_data, district != “Kandy”), colour = “grey75”, linewidth = 0.4, alpha = 0.7 ) + geom_line( data = filter(plot_data, district == “Kandy”), colour = “#E76F51”, linewidth = 1.2 ) + labs( x = “Year”, y = “Dengue cases” ) + theme_minimal(base_size = 16)</p>
+
+</section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
