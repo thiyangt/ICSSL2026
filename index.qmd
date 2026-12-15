@@ -52,7 +52,7 @@ execute:
 
 #
 
-```{r, fig.height=8}
+```{r, fig.width=10}
 #| warning: false
 #| message: false
 #| echo: false
@@ -60,6 +60,7 @@ library(readxl)
 library(tidyverse)
 library(scales)
 library(patchwork)
+library(plotly)
 week48 <- read_excel("week48.xlsx")
 district_order <- week48 |> arrange(`2026_up_to_wk48`) |> pull(District)
 
@@ -74,7 +75,7 @@ long <- week48 |>
   )
 
 p1 <- ggplot(long, aes(x = District, y = Count, fill = Year)) +
-  geom_col(position = position_dodge(width = 0.8), width = 0.75) +
+  geom_col(position = position_dodge(width = 0.8), width = 0.85) +
  # geom_text(aes(label = comma(Count)),
 #            position = position_dodge(width = 0.8),
   #          hjust = -0.1, size = 3.3) +
@@ -84,7 +85,7 @@ p1 <- ggplot(long, aes(x = District, y = Count, fill = Year)) +
   scale_y_continuous(labels = comma, limits = c(0, 32000),
                      breaks = seq(0, 30000, 10000),
                      expand = expansion(mult = c(0, 0))) +
-  labs(title = "Cumulative counts up to week 48: 2025 vs 2026",
+  labs(title = "Cumulative counts up to week 48:\n 2025 vs 2026",
        x = NULL, y = "Count", fill = NULL) +
   theme_minimal(base_size = 13) +
   theme(panel.grid.major.y = element_blank(),
@@ -95,16 +96,15 @@ diff_df <- week48 |>
   mutate(Difference = `2026_up_to_wk48` - `2025_upto_wk48`,
          Pct = Difference / `2025_upto_wk48`) |>
   arrange(Difference) |>
-  mutate(District = factor(District, levels = District))
+  mutate(District = factor(District, levels = district_order))
 
 p2 <- ggplot(diff_df, aes(x = District, y = Difference)) +
   geom_col(fill = "#7570b3", width = 0.7) +
-  geom_text(aes(label = paste0("+", comma(Difference),
-                               " (", percent(Pct, accuracy = 1), ")")),
+  geom_text(aes(label = paste0("+", comma(Difference))),
             hjust = -0.05, size = 3.3) +
   coord_flip() +
   scale_y_continuous(labels = comma, expand = expansion(mult = c(0, 0.25))) +
-  labs(title = "Change up to week 48 (2026 minus 2025)",
+  labs(title = "Change up to week 48 \n (2026 minus 2025)",
        x = NULL, y = "Increase in count") +
   theme_minimal(base_size = 13) +
   theme(panel.grid.major.y = element_blank())
