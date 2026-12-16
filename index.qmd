@@ -757,6 +757,12 @@ What if we could use everything we learn to forecast better?
 Meta-learning for Dengue Forecasting
 :::
 
+# Traditional Models
+
+- Data-specific models
+
+- Specialized in single use case
+
 # Time Series Features
 
 
@@ -888,13 +894,99 @@ all_plots
 
 ---
 
-# Move to shiny app
----
+## Foundation Models
 
-# Foundation Models
+- Was coined by the Stanford Institute of Human-Centered Aftificial Intelligence in 2021.
 
----
-
+- Machine learning model trained on large diverse data that can be used for a wide variety of tasks.
 
 
+**Four Main Characteristics**
 
+- The training set is large and diverse
+
+- Model large it self, containing millions of parameters
+
+- Can be used for different tasks
+
+- Can be fine-tuned to a scenario for better results
+
+# {background-image="FOUNDATION.png" background-size="contain"}
+
+# {background-image="forecasting_models_comparison.png" background-size="contain"}
+
+# 
+
+
+| Model | Organisation | Architecture / Approach | Key feature |
+|:---|:---|:---|:---|
+| **TimesFM** | Google Research | Decoder-only Transformer | Zero-shot forecasting |
+| **Chronos** | Amazon | T5-based Transformer, tokenisation | Probabilistic forecasting |
+| **Chronos-Bolt** | Amazon | Direct multi-step forecasting | Fast forecasting |
+| **Chronos-2** | Amazon | Transformer | Multivariate and covariate-aware forecasting |
+| **Moirai** | Salesforce | Transformer Encoder | Universal forecasting |
+
+#
+
+| Model | Organisation | Architecture / Approach | Key feature |
+|:---|:---|:---|:---|
+| **Moirai-MoE** | Salesforce | Mixture of Experts | Adaptive forecasting |
+| **MOMENT** | Carnegie Mellon University | Transformer Encoder | General-purpose time-series representations |
+| **Lag-Llama** | ServiceNow / Mila | Decoder-only Transformer | Probabilistic univariate forecasting |
+| **Timer** | Tsinghua University | Decoder-only Transformer | Generative forecasting |
+| **Sundial** | Tsinghua University | Generative Transformer | Probabilistic forecasting |
+
+#
+
+| Model | Organisation | Architecture / Approach | Key feature |
+|:---|:---|:---|:---|
+| **TTM** | IBM Research | TSMixer | Lightweight forecasting |
+| **Toto** | Datadog | Transformer | Multivariate forecasting |
+| **TimeGPT** | Nixtla | Transformer-based | Forecasting and anomaly detection |
+| **Time-MoE** | Research community | Mixture of Experts | Scalable forecasting |
+| **TiRex** | NX-AI | Transformer-based | Zero-shot forecasting |
+
+
+#
+
+| Model | Organisation | Architecture / Approach | Key feature |
+|:---|:---|:---|:---|
+| **Kronos** | Kronos research team | Token-based Transformer | Financial time-series forecasting |
+| **UniTS** | Research community | Unified Transformer | Multi-task time-series learning |
+| **Time-LLM** | Research community | Reprogrammed LLM | Adapts pretrained language models |
+| **PatchTST-FM** | IBM Research | Patch-based Transformer | Pretrained time-series forecasting |
+| **FlowState** | IBM Research | Foundation-model architecture | Time-series forecasting |
+
+# {background-image="mermaid-diagram.png" background-size="contain"}
+
+## How Do We Use Time-Series Foundation Models?
+
+Foundation models are pretrained on large collections of time series.
+
+We can apply these models in different ways:
+
+1. **Zero-shot forecasting:** Use the pretrained model directly, without task-specific training.
+2. **Few-shot forecasting:** Provide a few examples or additional context.
+3. **Fine-tuning:** Adapt the pretrained model using data from the target domain.
+
+**Example:** Forecasting dengue cases in Colombo using a model pretrained on thousands of time series.
+
+\vspace{2mm}
+
+\centering
+\textbf{Pretraining → Knowledge Transfer → Forecasting}
+
+
+
+
+# Results: Demonstration with the app
+
+# Discussion and Conclusions
+
+- Foundation models demonstrate strong forecasting performance across all district-level dengue time series.
+
+- Despite the strong performance of foundation models, the meta-learner achieves comparable forecasting accuracy with lower computational requirements.
+
+- The meta-learner offers a cost-effective alternative to foundation models while maintaining competitive forecasting accuracy.
+
+# 

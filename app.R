@@ -1,127 +1,308 @@
 
-library(shiny)
-library(plotly)
-library(ggplot2)
-library(dplyr)
-library(denguedatahub)
+# ============================================================
+# Dengue Time Series PCA Explorer
+# ============================================================
 
-# Load weekly dengue data
+library(shiny)
+library(tidyverse)
+library(plotly)
+library(denguedatahub)
+library(viridisLite)
+
+# ------------------------------------------------------------
+# 1. Load data
+# ------------------------------------------------------------
+
 data("srilanka_weekly_data", package = "denguedatahub")
+
+features <- read_csv(
+  "results/features.csv",
+  show_col_types = FALSE
+)
+
+# ------------------------------------------------------------
+# 2. Prepare PCA data
+# ------------------------------------------------------------
+
+pca_data <- features %>%
+  select(district, where(is.numeric)) %>%
+  filter(if_all(-district, ~ is.finite(.x)))
+
+# Remove zero-variance features
+pca_numeric <- pca_data %>%
+  select(-district) %>%
+  select(where(~ sd(.x, na.rm = TRUE) > 0))
+
+# PCA
+pca <- prcomp(
+  pca_numeric,
+  center = TRUE,
+  scale. = TRUE
+)
+
+# Percentage variance explained
+pve <- (pca$sdev^2 / sum(pca$sdev^2)) * 100
+
+# PCA scores
+pca_scores <- as_tibble(pca$x) %>%
+  mutate(district = pca_data$district)
+
+# ------------------------------------------------------------
+# 3. Prepare PCA display data
+# ------------------------------------------------------------
+
+feature_names <- names(pca_numeric)
+
+pca_display <- pca_scores %>%
+  left_join(features, by = "district")
+
+# ------------------------------------------------------------
+# 4. Prepare weekly dengue data
+# ------------------------------------------------------------
 
 dengue_data <- srilanka_weekly_data %>%
   mutate(
-    week_date = as.Date(start.date, format = "%m/%d/%Y")
+    week_date = as.Date(
+      start.date,
+      tryFormats = c("%m/%d/%Y", "%Y-%m-%d")
+    )
+  ) %>%
+  filter(
+    !is.na(week_date),
+    is.finite(cases)
   ) %>%
   arrange(district, week_date)
 
-# Prepare PCA data with all features
-feature_names <- features %>%
-  select(where(is.numeric)) %>%
-  names()
+# ------------------------------------------------------------
+# 5. UI
+# ------------------------------------------------------------
 
-pca_display <- pca_scores %>%
-  select(-any_of(feature_names)) %>%
-  left_join(features, by = "district")
-
-# UI
 ui <- fluidPage(
   
   titlePanel("Dengue Time Series PCA Explorer"),
   
-  fluidRow(
+  sidebarLayout(
     
-    column(
-      5,
+    sidebarPanel(
+      
+      h4("PCA settings"),
       
       selectInput(
         "colour_feature",
         "Colour PCA space according to:",
         choices = feature_names,
-        selected = "trend_strength"
+        selected = if ("trend_strength" %in% feature_names) {
+          "trend_strength"
+        } else {
+          feature_names[1]
+        }
       ),
       
-      plotlyOutput("pca_plot", height = "550px")
+      hr(),
+      
+      h4("District selection"),
+      
+      textOutput("selected_district"),
+      
+      actionButton(
+        "reset",
+        "Reset to Colombo",
+        icon = icon("refresh")
+      ),
+      
+      width = 2
     ),
     
-    column(
-      7,
+    mainPanel(
       
-      h4(textOutput("selected_district")),
+      fluidRow(
+        
+        # ----------------------------------------------------
+        # PCA plot
+        # ----------------------------------------------------
+        
+        column(
+          
+          width = 6,
+          
+          h4("PCA Feature Space"),
+          
+          plotlyOutput(
+            "pca_plot",
+            height = "600px"
+          )
+          
+        ),
+        
+        # ----------------------------------------------------
+        # Time series plot
+        # ----------------------------------------------------
+        
+        column(
+          
+          width = 6,
+          
+          h4("Weekly Dengue Cases"),
+          
+          plotlyOutput(
+            "ts_plot",
+            height = "600px"
+          )
+          
+        )
+        
+      ),
       
-      plotOutput("ts_plot", height = "500px")
+      width = 10
     )
   )
 )
 
-# Server
+# ------------------------------------------------------------
+# 6. Server
+# ------------------------------------------------------------
+
 server <- function(input, output, session) {
   
+  # Default selection
   selected <- reactiveVal("Colombo")
   
+  # ----------------------------------------------------------
   # PCA scatterplot
+  # ----------------------------------------------------------
+  
   output$pca_plot <- renderPlotly({
     
     req(input$colour_feature)
     
-    colour_formula <- as.formula(
-      paste0("~`", input$colour_feature, "`")
-    )
-    
     plot_ly(
+      
       data = pca_display,
+      
       x = ~PC1,
       y = ~PC2,
+      
       type = "scatter",
       mode = "markers",
+      
       key = ~district,
       source = "pca",
-      color = colour_formula,
-      colors = viridisLite::viridis(100),
+      
+      color = as.formula(
+        paste0("~`", input$colour_feature, "`")
+      ),
+      
+      colors = viridis(100),
+      
       text = ~paste0(
-        "District: ", district,
+        "<b>", district, "</b>",
         "<br>", input$colour_feature, ": ",
         round(.data[[input$colour_feature]], 3),
         "<br>PC1: ", round(PC1, 3),
         "<br>PC2: ", round(PC2, 3)
       ),
+      
       hoverinfo = "text",
-      marker = list(size = 12, opacity = 0.85)
+      
+      marker = list(
+        size = 12,
+        opacity = 0.85,
+        line = list(
+          color = "white",
+          width = 0.7
+        )
+      )
+      
     ) %>%
       
       layout(
+        
         xaxis = list(
-          title = sprintf("PC1 (%.1f%%)", pve[1])
+          title = sprintf(
+            "PC1 (%.1f%%)",
+            pve[1]
+          )
         ),
+        
         yaxis = list(
-          title = sprintf("PC2 (%.1f%%)", pve[2]),
+          title = sprintf(
+            "PC2 (%.1f%%)",
+            pve[2]
+          ),
+          
           scaleanchor = "x",
           scaleratio = 1
         ),
+        
         coloraxis = list(
           colorbar = list(
             title = input$colour_feature
           )
         ),
-        showlegend = FALSE
+        
+        showlegend = FALSE,
+        
+        margin = list(
+          l = 65,
+          r = 35,
+          b = 65,
+          t = 30
+        )
       )
+    
   })
   
+  # ----------------------------------------------------------
   # Capture clicked district
+  # ----------------------------------------------------------
+  
   observeEvent(
-    event_data("plotly_click", source = "pca"),
+    
+    event_data(
+      "plotly_click",
+      source = "pca"
+    ),
+    
     {
-      click <- event_data("plotly_click", source = "pca")
-      selected(click$key)
+      
+      click <- event_data(
+        "plotly_click",
+        source = "pca"
+      )
+      
+      if (!is.null(click$key)) {
+        selected(as.character(click$key))
+      }
+      
     }
+    
   )
   
-  # Selected district
-  output$selected_district <- renderText({
-    paste("Weekly dengue cases:", selected())
+  # ----------------------------------------------------------
+  # Reset selection
+  # ----------------------------------------------------------
+  
+  observeEvent(input$reset, {
+    
+    selected("Colombo")
+    
   })
   
-  # Original weekly time series
-  output$ts_plot <- renderPlot({
+  # ----------------------------------------------------------
+  # Selected district
+  # ----------------------------------------------------------
+  
+  output$selected_district <- renderText({
+    
+    paste("Selected:", selected())
+    
+  })
+  
+  # ----------------------------------------------------------
+  # Weekly dengue time series
+  # ----------------------------------------------------------
+  
+  output$ts_plot <- renderPlotly({
     
     req(selected())
     
@@ -129,26 +310,70 @@ server <- function(input, output, session) {
       filter(district == selected()) %>%
       arrange(week_date)
     
-    ggplot(ts_data, aes(
-      x = week_date,
-      y = cases
-    )) +
+    validate(
+      need(
+        nrow(ts_data) > 0,
+        "No weekly dengue data available."
+      )
+    )
+    
+    plot_ly(
       
-      geom_line(
-        colour = "#7570B3",
-        linewidth = 0.7
-      ) +
+      data = ts_data,
       
-      labs(
-        title = selected(),
-        x = "Year",
-        y = "Weekly dengue cases"
-      ) +
+      x = ~week_date,
+      y = ~cases,
       
-      theme_classic(base_size = 13)
+      type = "scatter",
+      mode = "lines",
+      
+      line = list(
+        color = "#7570B3",
+        width = 1.5
+      ),
+      
+      text = ~paste0(
+        "<b>", district, "</b>",
+        "<br>Date: ", week_date,
+        "<br>Cases: ", cases
+      ),
+      
+      hoverinfo = "text"
+      
+    ) %>%
+      
+      layout(
+        
+        title = list(
+          text = selected(),
+          x = 0.02
+        ),
+        
+        xaxis = list(
+          title = "Year"
+        ),
+        
+        yaxis = list(
+          title = "Weekly dengue cases",
+          rangemode = "tozero"
+        ),
+        
+        margin = list(
+          l = 65,
+          r = 25,
+          b = 65,
+          t = 55
+        )
+        
+      )
     
   })
   
 }
 
-shinyApp(ui, server)
+# ------------------------------------------------------------
+# 7. Run application
+# ------------------------------------------------------------
+
+shinyApp(ui = ui, server = server)
+
