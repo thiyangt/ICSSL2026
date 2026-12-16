@@ -1066,6 +1066,12 @@ where:
 
 - The meta-learner offers a cost-effective alternative to foundation models while maintaining competitive forecasting accuracy.
 
+
+
+# {background-image="papers.png" background-size="contain"}
+
+
+
 # Thank you 
 
 ![](){fig-align="center" width="100%"}
@@ -1077,3 +1083,4 @@ knitr::include_graphics("cover.png")
 [https://thiyangt.github.io/denguedatahubweb/](https://thiyangt.github.io/denguedatahubweb/)
 
 Email: ttalagala@sjp.ac.lk
+
