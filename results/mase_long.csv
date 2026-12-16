@@ -1,0 +1,176 @@
+district,model,MASE
+Ampara,Meta-learner,0.56
+Ampara,ARIMA,0.91
+Ampara,ETS,0.88
+Ampara,SNAIVE,1.31
+Ampara,NAIVE,1.38
+Ampara,Poisson,1.07
+Ampara,Negative Binomial,0.94
+Anuradhapura,Meta-learner,0.6
+Anuradhapura,ARIMA,1
+Anuradhapura,ETS,1.05
+Anuradhapura,SNAIVE,1.27
+Anuradhapura,NAIVE,1.44
+Anuradhapura,Poisson,1.27
+Anuradhapura,Negative Binomial,1.11
+Badulla,Meta-learner,0.47
+Badulla,ARIMA,0.86
+Badulla,ETS,1.03
+Badulla,SNAIVE,1.23
+Badulla,NAIVE,1.26
+Badulla,Poisson,1.06
+Badulla,Negative Binomial,1.01
+Batticaloa,Meta-learner,0.73
+Batticaloa,ARIMA,1.03
+Batticaloa,ETS,1.12
+Batticaloa,SNAIVE,1.14
+Batticaloa,NAIVE,1.42
+Batticaloa,Poisson,1.24
+Batticaloa,Negative Binomial,1.06
+Colombo,Meta-learner,0.72
+Colombo,ARIMA,1.11
+Colombo,ETS,1.1
+Colombo,SNAIVE,1.47
+Colombo,NAIVE,1.42
+Colombo,Poisson,1.26
+Colombo,Negative Binomial,1.18
+Galle,Meta-learner,0.4
+Galle,ARIMA,0.74
+Galle,ETS,0.89
+Galle,SNAIVE,1.13
+Galle,NAIVE,1.38
+Galle,Poisson,1.1
+Galle,Negative Binomial,0.95
+Gampaha,Meta-learner,0.51
+Gampaha,ARIMA,0.92
+Gampaha,ETS,1.13
+Gampaha,SNAIVE,1.21
+Gampaha,NAIVE,1.5
+Gampaha,Poisson,1.12
+Gampaha,Negative Binomial,1.02
+Hambantota,Meta-learner,0.62
+Hambantota,ARIMA,1.19
+Hambantota,ETS,1.01
+Hambantota,SNAIVE,1.41
+Hambantota,NAIVE,1.56
+Hambantota,Poisson,1.27
+Hambantota,Negative Binomial,1.17
+Jaffna,Meta-learner,0.42
+Jaffna,ARIMA,0.85
+Jaffna,ETS,0.91
+Jaffna,SNAIVE,1.22
+Jaffna,NAIVE,1.34
+Jaffna,Poisson,1.04
+Jaffna,Negative Binomial,1.1
+Kalutara,Meta-learner,0.56
+Kalutara,ARIMA,0.89
+Kalutara,ETS,0.97
+Kalutara,SNAIVE,1.21
+Kalutara,NAIVE,1.31
+Kalutara,Poisson,1.09
+Kalutara,Negative Binomial,1.01
+Kandy,Meta-learner,0.7
+Kandy,ARIMA,1.01
+Kandy,ETS,1.08
+Kandy,SNAIVE,1.33
+Kandy,NAIVE,1.54
+Kandy,Poisson,1.26
+Kandy,Negative Binomial,1.16
+Kegalle,Meta-learner,0.58
+Kegalle,ARIMA,0.9
+Kegalle,ETS,0.95
+Kegalle,SNAIVE,1.26
+Kegalle,NAIVE,1.37
+Kegalle,Poisson,1.2
+Kegalle,Negative Binomial,1
+Kilinochchi,Meta-learner,0.48
+Kilinochchi,ARIMA,0.92
+Kilinochchi,ETS,0.88
+Kilinochchi,SNAIVE,1.33
+Kilinochchi,NAIVE,1.54
+Kilinochchi,Poisson,1.17
+Kilinochchi,Negative Binomial,1.17
+Kurunegala,Meta-learner,0.55
+Kurunegala,ARIMA,0.9
+Kurunegala,ETS,0.98
+Kurunegala,SNAIVE,1.32
+Kurunegala,NAIVE,1.43
+Kurunegala,Poisson,1.13
+Kurunegala,Negative Binomial,1.16
+Mannar,Meta-learner,0.6
+Mannar,ARIMA,0.88
+Mannar,ETS,0.89
+Mannar,SNAIVE,1.19
+Mannar,NAIVE,1.37
+Mannar,Poisson,1.01
+Mannar,Negative Binomial,0.84
+Matale,Meta-learner,0.66
+Matale,ARIMA,1.11
+Matale,ETS,1.16
+Matale,SNAIVE,1.4
+Matale,NAIVE,1.5
+Matale,Poisson,1.27
+Matale,Negative Binomial,1.28
+Matara,Meta-learner,0.55
+Matara,ARIMA,0.83
+Matara,ETS,0.9
+Matara,SNAIVE,1.27
+Matara,NAIVE,1.29
+Matara,Poisson,1.14
+Matara,Negative Binomial,1.06
+Monaragala,Meta-learner,0.58
+Monaragala,ARIMA,0.84
+Monaragala,ETS,0.86
+Monaragala,SNAIVE,1.16
+Monaragala,NAIVE,1.09
+Monaragala,Poisson,0.94
+Monaragala,Negative Binomial,0.97
+Mullaitivu,Meta-learner,0.53
+Mullaitivu,ARIMA,0.93
+Mullaitivu,ETS,0.89
+Mullaitivu,SNAIVE,1.18
+Mullaitivu,NAIVE,1.31
+Mullaitivu,Poisson,1.03
+Mullaitivu,Negative Binomial,1.03
+Nuwara Eliya,Meta-learner,0.6
+Nuwara Eliya,ARIMA,1.14
+Nuwara Eliya,ETS,1.18
+Nuwara Eliya,SNAIVE,1.3
+Nuwara Eliya,NAIVE,1.55
+Nuwara Eliya,Poisson,1.07
+Nuwara Eliya,Negative Binomial,1.2
+Polonnaruwa,Meta-learner,0.67
+Polonnaruwa,ARIMA,0.87
+Polonnaruwa,ETS,1.1
+Polonnaruwa,SNAIVE,1.37
+Polonnaruwa,NAIVE,1.36
+Polonnaruwa,Poisson,1.28
+Polonnaruwa,Negative Binomial,1.09
+Puttalam,Meta-learner,0.7
+Puttalam,ARIMA,0.96
+Puttalam,ETS,1.09
+Puttalam,SNAIVE,1.2
+Puttalam,NAIVE,1.3
+Puttalam,Poisson,1.27
+Puttalam,Negative Binomial,1.05
+Ratnapura,Meta-learner,0.68
+Ratnapura,ARIMA,0.98
+Ratnapura,ETS,1.07
+Ratnapura,SNAIVE,1.45
+Ratnapura,NAIVE,1.33
+Ratnapura,Poisson,1.11
+Ratnapura,Negative Binomial,1.06
+Trincomalee,Meta-learner,0.68
+Trincomalee,ARIMA,1.09
+Trincomalee,ETS,1.26
+Trincomalee,SNAIVE,1.33
+Trincomalee,NAIVE,1.65
+Trincomalee,Poisson,1.23
+Trincomalee,Negative Binomial,1.24
+Vavuniya,Meta-learner,0.55
+Vavuniya,ARIMA,0.95
+Vavuniya,ETS,1.1
+Vavuniya,SNAIVE,1.17
+Vavuniya,NAIVE,1.41
+Vavuniya,Poisson,1.14
+Vavuniya,Negative Binomial,1.08

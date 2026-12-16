@@ -4,9 +4,11 @@ subtitle: ""
 author:
   - name: "Thiyanga S. Talagala"
     affiliations:
-      - name: "Department of Statistics, Faculty of Applied Sciences"
+      - name: "Department of Statistics, Faculty of Applied Sciences, University of Sri Jayewardenepura"
+      - name: "Centre for Advanced Material Research, University of Sri Jayewardenepura"
 institute: |
-  Statistics and Information Technology Track - ICSSL 2026
+  Plenary Address - Statistics and Information Technology Track,
+  ICSSL 2026
 date: "17 December 2026"
 format:
   revealjs:
@@ -422,6 +424,7 @@ library(dplyr)
 library(ggplot2)
 library(lubridate)
 library(viridis)
+library(ggrepel)
 
 monthly_data <- plot_data %>%
   filter(!is.na(district), !is.na(cases)) %>%
@@ -608,7 +611,6 @@ all_plots
 
 ::::
 
----
 
 #  {background-image="colombo_expanding_window.png" background-size="contain"}
 
@@ -743,6 +745,8 @@ Some time series test your patience before your models.
 
 Every time series teaches us something. We learn from every attempt. 
 
+---
+
 ::: {.yellow-highlight}
 What if we could use everything we learn to forecast better?
 :::
@@ -752,3 +756,145 @@ What if we could use everything we learn to forecast better?
 ::: {.yellow-highlight}
 Meta-learning for Dengue Forecasting
 :::
+
+# Time Series Features
+
+
+
+# Time Series in Feature-Space
+
+# {background-image="allplots.png" background-size="contain"}
+
+```{r}
+#| eval: false
+library(dplyr)
+library(ggplot2)
+library(patchwork)
+library(tidyr)
+
+features <- read_csv("results/features.csv")
+# Prepare data
+pca_data <- features %>%
+  select(district, where(is.numeric)) %>%
+  select(where(~ TRUE)) %>%
+  filter(if_all(-district, ~ is.finite(.x))) %>%
+  select(district, where(is.numeric))
+
+# Remove zero-variance columns
+pca_numeric <- pca_data %>%
+  select(-district) %>%
+  select(where(~ sd(.x) > 0))
+
+# PCA
+pca <- prcomp(pca_numeric, center = TRUE, scale. = TRUE)
+
+# PCA scores
+pca_scores <- as_tibble(pca$x) %>%
+  mutate(district = pca_data$district)
+
+# Variance explained
+pve <- 100 * pca$sdev^2 / sum(pca$sdev^2)
+
+pca_scores <- pca_scores %>%
+  left_join(
+    features %>% select(district, trend_strength),
+    by = "district"
+  )
+
+
+plot_pc_colombo <- function(x, y) {
+
+  ggplot(pca_scores, aes(x = .data[[x]], y = .data[[y]])) +
+    geom_point(colour = "grey75", size = 2.5) +
+    geom_point(
+      data = subset(pca_scores, district == "Colombo"),
+      colour = "#E63946",
+      size = 4
+    ) +
+    geom_text_repel(
+      data = subset(pca_scores, district == "Colombo"),
+      aes(label = district),
+      colour = "#E63946",
+      fontface = "bold",
+      size = 4
+    ) +
+    labs(
+      x = sprintf("%s (%.1f%%)", x, pve[as.integer(sub("PC", "", x))]),
+      y = sprintf("%s (%.1f%%)", y, pve[as.integer(sub("PC", "", y))])
+    ) +
+    coord_fixed(ratio = 1) +
+    theme_classic()
+}
+
+p1 <- plot_pc_colombo("PC1", "PC2")
+p2 <- plot_pc_colombo("PC2", "PC3")
+p3 <- plot_pc_colombo("PC1", "PC3")
+
+
+
+plot_pc_trend <- function(x, y) {
+
+  ggplot(pca_scores, aes(
+    x = .data[[x]],
+    y = .data[[y]],
+    colour = trend_strength
+  )) +
+    geom_point(size = 3) +
+    scale_colour_viridis_c(
+      option = "magma",
+      name = "Trend strength"
+    ) +
+    labs(
+      x = sprintf("%s (%.1f%%)", x, pve[as.integer(sub("PC", "", x))]),
+      y = sprintf("%s (%.1f%%)", y, pve[as.integer(sub("PC", "", y))])
+    ) +
+    coord_fixed(ratio = 1) +
+    theme_classic() +
+    theme(
+      legend.position = "right",
+      axis.title = element_text(face = "bold")
+    )
+}
+
+t1 <- plot_pc_trend("PC1", "PC2")
+t2 <- plot_pc_trend("PC2", "PC3")
+t3 <- plot_pc_trend("PC1", "PC3")
+
+
+# Combine all six plots
+all_plots <- (
+  p1 | p2 | p3
+) / (
+  t1 | t2 | t3
+) +
+  plot_layout(
+    guides = "collect"
+  ) +
+  plot_annotation(
+    title = "PCA of Dengue Time Series Features",
+    subtitle = "Top: Colombo highlighted | Bottom: Coloured by trend strength"
+  ) &
+  theme(
+    legend.position = "bottom",
+    legend.title = element_text(face = "bold"),
+    plot.title = element_text(face = "bold"),
+    panel.grid = element_blank()
+  )
+
+all_plots
+```
+
+# {background-image="dengueml.png" background-size="contain"}
+
+---
+
+# Move to shiny app
+---
+
+# Foundation Models
+
+---
+
+
+
+
