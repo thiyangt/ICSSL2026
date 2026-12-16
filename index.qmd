@@ -976,8 +976,57 @@ We can apply these models in different ways:
 \centering
 \textbf{Pretraining → Knowledge Transfer → Forecasting}
 
+# Forecast evaluation methodology
+
+- Forecasting performance was evaluated using Mean Absolute Scaled Error (MASE).
+
+- A rolling-origin time series cross-validation approach was adopted.
+
+- At each forecast origin, models were trained using all available historical observations up to that point.
+
+- A fixed forecasting horizon of four weeks ahead was used.
+
+- Forecast origins were rolled forward sequentially, generating successive four-week-ahead forecasts.
+
+- The evaluation covered the period January to August 2026.
+
+- Forecast accuracy was assessed by comparing predicted dengue cases with the corresponding observed cases.
+
+---
 
 
+Mean Absolute Scaled Error (MASE) 
+
+$$
+\text{MASE} =
+\frac{
+\displaystyle \frac{1}{H}\sum_{h=1}^{H}
+|y_{T+h}-\hat{y}_{T+h}|
+}{
+\displaystyle \frac{1}{T-1}\sum_{t=2}^{T}
+|y_t-y_{t-1}|
+}
+$$
+
+where:
+
+- $y_{T+h}$: Observed dengue cases at forecast horizon $h$.
+- $\hat{y}_{T+h}$: Forecast dengue cases at horizon $h$.
+- $H=4$: Four-week forecasting horizon.
+- $T$: Number of observations in the training series.
+- The denominator represents the in-sample MAE of the naïve forecasting method.
+
+
+---
+**Interpretation:**
+
+- MASE $< 1$: Better than the naïve benchmark.
+- MASE $= 1$: Equivalent to the naïve benchmark.
+- MASE $> 1$: Worse than the naïve benchmark.
+
+**Evaluation strategy:** Rolling-origin time series cross-validation, with four-week-ahead forecasts evaluated from January to August 2026. MASE values were calculated at each forecast origin using the corresponding training data and summarised across forecast origins.
+
+---
 
 # Results: Demonstration with the app
 
@@ -988,5 +1037,3 @@ We can apply these models in different ways:
 - Despite the strong performance of foundation models, the meta-learner achieves comparable forecasting accuracy with lower computational requirements.
 
 - The meta-learner offers a cost-effective alternative to foundation models while maintaining competitive forecasting accuracy.
-
-# 
