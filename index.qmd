@@ -766,6 +766,17 @@ Meta-learning for Dengue Forecasting
 # Time Series Features
 
 
+# {background-image="fe2.png" background-size="contain"}
+
+# {background-image="fe3.png" background-size="contain"}
+
+# {background-image="fe4.png" background-size="contain"}
+
+# {background-image="fe5.png" background-size="contain"}
+
+# {background-image="fe6.png" background-size="contain"}
+
+# {background-image="fe7.png" background-size="contain"}
 
 # Time Series in Feature-Space
 
@@ -1017,14 +1028,13 @@ where:
 - The denominator represents the in-sample MAE of the naïve forecasting method.
 
 
----
-**Interpretation:**
+# Interpretation
 
 - MASE $< 1$: Better than the naïve benchmark.
 - MASE $= 1$: Equivalent to the naïve benchmark.
 - MASE $> 1$: Worse than the naïve benchmark.
 
-**Evaluation strategy:** Rolling-origin time series cross-validation, with four-week-ahead forecasts evaluated from January to August 2026. MASE values were calculated at each forecast origin using the corresponding training data and summarised across forecast origins.
+
 
 ---
 
@@ -1037,3 +1047,15 @@ where:
 - Despite the strong performance of foundation models, the meta-learner achieves comparable forecasting accuracy with lower computational requirements.
 
 - The meta-learner offers a cost-effective alternative to foundation models while maintaining competitive forecasting accuracy.
+
+# Thank you 
+
+![](){fig-align="center" width="100%"}
+
+```{r}
+knitr::include_graphics("cover.png")
+```
+
+[https://thiyangt.github.io/denguedatahubweb/](https://thiyangt.github.io/denguedatahubweb/)
+
+Email: ttalagala@sjp.ac.lk
