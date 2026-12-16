@@ -552,7 +552,25 @@ all_plots
 
 #  {background-image="significance.png" background-size="contain"}
 
-# Data Democratization
+
+# Why this matters?
+
+  - Data Democratization: Making data accessible to everyone.
+  - Data Demystification: Making data understandable to everyone.
+
+# Key principles
+
+- Open and equitable access to data.
+
+- Accessible data platforms and tools.
+
+- Data literacy and analytical skills.
+
+- Empowering people to make evidence-based decisions.
+
+- Reducing barriers to data access and use.
+
+
 
 #  {background-image="Journey.png" background-size="contain"}
 
