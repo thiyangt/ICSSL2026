@@ -1,17 +1,13 @@
 ---
 title: "Foundation Models for Dengue Forecasting"
 subtitle: ""
-
 author:
   - name: "Thiyanga S. Talagala"
     affiliations:
       - name: "Department of Statistics, Faculty of Applied Sciences"
-
 institute: |
   Statistics and Information Technology Track - ICSSL 2026
-
 date: "17 December 2026"
-
 format:
   revealjs:
     theme:
@@ -33,10 +29,10 @@ format:
     title-slide-attributes:
       data-background-color: "#004546"
     auto-stretch: true
-
 execute:
   echo: false
   warning: false
+  eval: true
   message: false
 ---
 
@@ -283,50 +279,14 @@ srilanka_weekly_data
 
 # {background-image="plot.png" background-size="contain"}
 
-#
+
+
+
+---
 
 ```{r}
-#| warning: false
-#| message: false
 #| echo: false
 #| eval: true
-
-srilanka_weekly_data <- srilanka_weekly_data |>
-  mutate(
-    week_date = as.Date(start.date, format = "%m/%d/%Y")
-  )
-
-p <- ggplot(srilanka_weekly_data, 
-       aes(x = week_date, y = cases, group = district)) +
-geom_line(
-    data = subset(srilanka_weekly_data, district != "Kandy"),
-    colour = "NA",
-    linewidth = 0.4,
-    alpha = 0.7
-  ) +
-geom_line(
-    data = subset(srilanka_weekly_data, district == "Kandy"),
-    colour = "#E76F51"
-  ) +
-  labs(
-    x = "Year",
-    y = "Dengue cases"
-  ) 
-p
-```
-
-#
-
-
-# Kandy dengue trend
-
-```{r}
-#| echo: false
-#| warning: false
-#| message: false
-#| fig-width: 12
-#| fig-height: 6
-#| fig-align: center
 
 library(ggplot2)
 library(dplyr)
@@ -338,18 +298,309 @@ plot_data <- srilanka_weekly_data |>
 
 ggplot(plot_data, aes(x = week_date, y = cases, group = district)) +
   geom_line(
-    data = filter(plot_data, district != "Kandy"),
-    colour = "grey75",
-    linewidth = 0.4,
-    alpha = 0.7
-  ) +
-  geom_line(
     data = filter(plot_data, district == "Kandy"),
-    colour = "#E76F51",
-    linewidth = 1.2
+    colour = "#E76F51"
   ) +
   labs(
+    title = "Kandy District",
     x = "Year",
     y = "Dengue cases"
   ) +
   theme_minimal(base_size = 16)
+```
+
+---
+
+```{r}
+ggplot(plot_data, aes(x = week_date, y = cases, group = district)) +
+  geom_line(
+    data = filter(plot_data, district == "Kandy"),
+    colour = "#E76F51"
+  ) +
+  geom_line(
+    data = filter(plot_data, district == "Matara"),
+    colour = "#7570b3"
+  ) +
+  labs(
+    title = "Kandy and Matara Districts",
+    x = "Year",
+    y = "Dengue cases"
+  ) +
+  theme_minimal(base_size = 16)
+```
+
+---
+
+```{r}
+all <- ggplot(plot_data, aes(x = week_date, y = cases, group = district, col=district)) +
+  geom_line(
+  ) +
+    geom_line(
+    data = filter(plot_data, district == "Kandy"),
+    colour = "#E76F51"
+  ) +
+  geom_line(
+    data = filter(plot_data, district == "Matara"),
+    colour = "#7570b3"
+  ) +
+  labs(
+    title = "All Districts",
+    x = "Year",
+    y = "Dengue cases"
+  ) +
+  theme_minimal(base_size = 16)+
+  theme(legend.position = "none")
+all
+```
+
+---
+
+```{r}
+#| out.width: "100%"
+library(plotly)
+ggplotly(all)
+```
+
+---
+
+```{r}
+library(dplyr)
+library(ggplot2)
+library(viridis)
+
+
+
+plot_data <- plot_data %>%
+  mutate(
+    case_category = cut(
+      cases,
+      breaks = c(-Inf, 0, 100, 500, 1000, Inf),
+      labels = c("0", "1–100", "101–500", "501–1000", ">1000")
+    )
+  )
+
+
+
+all <- ggplot(plot_data,
+              aes(x = week_date, y = district, fill = case_category)) +
+  geom_tile() +
+  scale_fill_viridis_d(
+    option = "magma",
+    direction = 1,
+    name = "Weekly cases"
+  ) +
+  scale_x_date(
+    date_breaks = "1 year",
+    date_labels = "%Y",
+    expand = c(0, 0)
+  ) +
+  labs(
+    title = "Weekly Dengue Cases by District",
+    x = "Year",
+    y = "District"
+  ) +
+  theme_minimal() +
+  theme(
+  #  panel.grid = element_blank(),
+    axis.text.x = element_text(
+      angle = 45,
+      hjust = 1,
+      size = 9
+    ),
+    axis.text.y = element_text(size = 9),
+    axis.ticks.x = element_line(),
+    panel.border = element_blank()
+  )
+
+all
+```
+
+---
+
+```{r}
+library(dplyr)
+library(ggplot2)
+library(lubridate)
+library(viridis)
+
+monthly_data <- plot_data %>%
+  filter(!is.na(district), !is.na(cases)) %>%
+  mutate(month_date = floor_date(week_date, "month")) %>%
+  group_by(district, month_date) %>%
+  summarise(
+    cases = sum(cases, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    case_category = cut(
+      cases,
+      breaks = c(-Inf, 0, 100, 500, 1000, Inf),
+      labels = c("0", "1–100", "101–500", "501–1000", ">1000")
+    )
+  )
+
+monthly <- ggplot(
+  monthly_data,
+  aes(x = month_date, y = district, fill = case_category)
+) +
+  geom_tile() +
+  scale_fill_viridis_d(
+    option = "magma",
+    direction = 1,
+    name = "Monthly cases"
+  ) +
+  scale_x_date(
+    date_breaks = "1 year",
+    date_labels = "%Y",
+    expand = c(0, 0)
+  ) +
+  labs(
+    title = "Monthly Dengue Cases by District",
+    x = "Year",
+    y = "District"
+  ) +
+  theme_minimal() +
+  theme(
+    panel.grid = element_blank(),
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    axis.text.y = element_text(size = 9),
+    axis.ticks.x = element_line()
+  )
+
+monthly
+```
+
+# {background-image="spatialmap.png" background-size="contain" background-repeat="no-repeat" background-position="center"}
+
+---
+
+```{r}
+#| out.width: "100%"
+library(dplyr)
+library(ggplot2)
+library(lubridate)
+library(patchwork)
+library(scales)
+
+# Extract Colombo district
+colombo <- plot_data %>%
+  filter(district == "Colombo", !is.na(week_date)) %>%
+  mutate(
+    year = year(week_date),
+    month_date = floor_date(week_date, "month")
+  )
+
+# 1. Yearly counts
+yearly <- colombo %>%
+  group_by(year) %>%
+  summarise(cases = sum(cases, na.rm = TRUE), .groups = "drop")
+
+p1 <- ggplot(yearly, aes(x = year, y = cases)) +
+  geom_line(colour = "#E76F51", linewidth = 0.8) +
+  geom_point(colour = "#E76F51", size = 1.5) +
+  scale_x_continuous(breaks = pretty_breaks()) +
+  scale_y_continuous(labels = comma) +
+  labs(title = "Yearly dengue cases", x = NULL, y = "Cases") +
+  theme_minimal()
+
+# 2. Monthly counts
+monthly <- colombo %>%
+  group_by(month_date) %>%
+  summarise(cases = sum(cases, na.rm = TRUE), .groups = "drop")
+
+p2 <- ggplot(monthly, aes(x = month_date, y = cases)) +
+  geom_line(colour = "#1b9e77", linewidth = 0.7) +
+  labs(title = "Monthly dengue cases", x = NULL, y = "Cases") +
+  scale_x_date(date_breaks = "2 years", date_labels = "%Y") +
+  scale_y_continuous(labels = comma) +
+  theme_minimal()
+
+# 3. Weekly counts
+weekly <- colombo %>%
+  group_by(week_date) %>%
+  summarise(cases = sum(cases, na.rm = TRUE), .groups = "drop")
+
+p3 <- ggplot(weekly, aes(x = week_date, y = cases)) +
+  geom_line(colour = "#8E6CBB", linewidth = 0.5) +
+  labs(title = "Weekly dengue cases", x = "Year", y = "Cases") +
+  scale_x_date(date_breaks = "2 years", date_labels = "%Y") +
+  scale_y_continuous(labels = comma) +
+  theme_minimal()
+
+# Combine into one column
+all_plots <- (p1 / p2 / p3) +
+  plot_layout(ncol = 1, heights = c(0.8, 1, 1)) +
+  plot_annotation(
+    title = "Dengue Trends in Colombo District",
+    theme = theme(
+      plot.title = element_text(
+        size = 18,
+        face = "bold",
+        hjust = 0
+      )
+    )
+  )
+
+all_plots
+```
+
+
+# ![](atlas.mov)
+
+# Data Democratization
+
+#  {background-image="Journey.png" background-size="contain"}
+
+
+## Models for Dengue Forecasting {.small-models}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+#### Classical Statistical Models
+- Naïve
+- Seasonal Naïve (SNaïve)
+- Dynamic Harmonic Regression
+- Exponential Smoothing (ETS)
+- TBATS
+
+#### Count-Based Models
+- Poisson Regression
+- Negative Binomial Regression
+
+
+
+#### Machine Learning Models
+- Random Forest
+- XGBoost
+- Support Vector Regression
+- Cubist
+
+:::
+
+::: {.column width="50%"}
+
+#### Deep Learning Models
+- RNN
+- LSTM
+- GRU
+- Temporal Convolutional Networks
+- Transformers
+
+#### Ensemble Forecasting
+- Simple Average
+- Weighted Average
+- Stacking
+- Hybrid Models
+
+#### Hierarchical Forecasting
+- Spatial hierarchical
+- Temporal hierarchcical
+
+
+:::
+
+::::
+
+---
