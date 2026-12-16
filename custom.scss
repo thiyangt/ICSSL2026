@@ -187,3 +187,14 @@
   font-size: 0.8em;
   line-height: 1.2;
 }
+
+.reveal .slides section:has(.cell-output-display) {
+  padding: 0 !important;
+}
+
+.reveal .slides section .cell-output-display img {
+  width: 100% !important;
+  height: 85vh !important;
+  object-fit: contain;
+  margin: auto;
+}

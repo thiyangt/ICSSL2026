@@ -547,6 +547,8 @@ all_plots
 
 # ![](atlas.mov)
 
+#  {background-image="significance.png" background-size="contain"}
+
 # Data Democratization
 
 #  {background-image="Journey.png" background-size="contain"}
@@ -566,8 +568,11 @@ all_plots
 - TBATS
 
 #### Count-Based Models
-- Poisson Regression
-- Negative Binomial Regression
+
+- INGARCH models (integer-valued GARCH, also called log-linear count autoregression)
+  - Distribution for counts:
+      Poisson /
+      Negative Binomial 
 
 
 
@@ -604,3 +609,146 @@ all_plots
 ::::
 
 ---
+
+#  {background-image="colombo_expanding_window.png" background-size="contain"}
+
+
+# {background-image="colombo12week.png" background-size="contain"}
+
+```{r}
+#| eval: false
+#| echo: false
+#| output: true
+#| fig-width: 15
+#| fig-height: 7
+#| fig-align: center
+#| out-width: 100%
+#| out-height: 90%
+
+
+acc_colombo <- read_csv("results/colombo_accuracy_by_model_and_origin.csv")
+
+acc_colombof1 <- acc_colombo %>% filter(status == "ok")
+
+p2 <- acc_colombof1 %>%
+  ggplot(aes(x = model, y = MASE, fill = model)) +
+  geom_col() +
+  facet_wrap(~ train_end, ncol=4) +
+  labs(
+    x = NULL,
+    y = "MASE",
+    fill = NULL,
+    title = "Colombo: 12-week MASE by training period"
+  ) +
+  theme_minimal() +
+  theme(
+    legend.position = "none",
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    panel.grid.minor = element_blank()
+  )
+
+p2
+```
+
+---
+
+ Weekly Dengue Cases in Colombo: 2007: 2026, present
+
+```{r}
+#| eval: true
+#| warnings: false
+#| messages: false
+
+colombo_data <- srilanka_weekly_data |>
+  filter(district == "Colombo") |>
+  mutate(
+    start.date = mdy(start.date),
+    period = case_when(
+      year %in% c(2020, 2021, 2022) ~ "2020–2022",
+      TRUE ~ "Other years"))
+
+p3 <- ggplot(colombo_data,
+       aes(x = start.date, y = cases,
+           group = 1, colour = period)) + geom_line(linewidth = 0.8) + scale_colour_manual(
+    values = c(
+      "Other years" = "black",
+      "2020–2022" = "#E76F51"
+    )
+  ) + scale_x_date(
+    date_breaks = "1 year",
+    date_labels = "%Y"
+  ) + labs(
+    x = "Year",
+    y = "Weekly dengue cases"
+  ) + theme_minimal(base_size = 12) + theme(
+    legend.position = "none"
+  )
+p3
+```
+
+#
+ 
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+Favorite air-passenger series
+
+```{r}
+#| echo: false
+#| fig-width: 9
+#| fig-height: 5
+
+library(ggplot2)
+library(lubridate)
+library(zoo)
+
+air_data <- data.frame(
+  date = as.Date(as.yearmon(time(AirPassengers))),
+  passengers = as.numeric(AirPassengers)
+)
+
+ggplot(air_data, aes(x = date, y = passengers)) +
+  geom_line(colour = "#E76F51", linewidth = 1) +
+  labs(
+    x = "Year",
+    y = "Passengers (thousands)"
+  ) +
+  theme_minimal(base_size = 16) 
+```
+
+:::
+
+::: {.column width="50%"}
+
+Some time series are harder to love than others.
+
+
+
+```{r}
+p3
+```
+:::
+::::
+
+# {background-image="colombo_expanding_window2.png" background-size="contain"}
+
+# {background-image="training_windows_2_to_10_years_test_2026.png" background-size="contain"}
+
+#  {.full-slide-statement} 
+Some time series test your patience before your models.
+
+# {.full-slide-statement} 
+
+Every time series teaches us something. We learn from every attempt. 
+
+::: {.yellow-highlight}
+What if we could use everything we learn to forecast better?
+:::
+
+# {.full-slide-statement} 
+
+::: {.yellow-highlight}
+Meta-learning for Dengue Forecasting
+:::
