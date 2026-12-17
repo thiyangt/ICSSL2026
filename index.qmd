@@ -922,9 +922,15 @@ all_plots
 
 # {background-image="dengueml.png" background-size="contain"}
 
----
+# {.full-slide-statement} 
 
-## Foundation Models
+::: {.yellow-highlight}
+Foundation Models
+:::
+
+
+
+# Foundation Models
 
 - Was coined by the Stanford Institute of Human-Centered Aftificial Intelligence in 2021.
 
@@ -1054,9 +1060,6 @@ where:
 - MASE $> 1$: Worse than the naïve benchmark.
 
 
-
----
-
 # Results: Demonstration with the app
 
 # Discussion and Conclusions
@@ -1085,3 +1088,6 @@ knitr::include_graphics("cover.png")
 
 Email: ttalagala@sjp.ac.lk
 
+##
+
+[https://cran.r-project.org/web/packages/tsfeatures/vignettes/tsfeatures.html](https://cran.r-project.org/web/packages/tsfeatures/vignettes/tsfeatures.html)
