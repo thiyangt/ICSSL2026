@@ -9,6 +9,7 @@
 library(tidyverse)
 library(forecast)
 library(tscount)
+library(denguedatahub)
 
 DISTRICT   <- "Colombo"
 ORIGIN     <- 2025
@@ -137,14 +138,34 @@ print(ok %>% group_by(n_years) %>%
                   RMSE = mean(RMSE, na.rm = TRUE), .groups = "drop"))
 
 # ---- plots ----
-p1 <- ggplot(ok, aes(n_years, MAPE, colour = model)) + geom_line() + geom_point(size = 1) +
+p1 <- ggplot(ok, aes(n_years, MASE, colour = model)) + geom_line() + geom_point(size = 1) +
   scale_x_continuous(breaks = WINDOWS) +
-  labs(x = "Training window (years, ending 2025)", y = "MAPE (%)", colour = NULL,
-       title = "Colombo: 12-week MAPE (weeks 1-12 of 2026) by training length") +
+  labs(x = "Training window (years, ending 2025)", y = "MASE", colour = NULL,
+       title = "Colombo: 12-week MASE (weeks 1-12 of 2026) by training length") +
   theme(legend.position = "bottom")
 print(p1)
 
-top3 <- ok %>% group_by(model) %>% summarise(m = mean(MAPE, na.rm = TRUE)) %>% slice_min(m, n = 3) %>% pull(model)
+p1 <- ggplot(ok, aes(x = as.character(model), y = MASE, fill = model)) +
+  geom_col(position = "dodge", width = 0.7) +
+  facet_wrap(~ n_years, scales = "free_x") +
+  labs(
+    x = "Model",
+    y = "MASE",
+    fill = NULL,
+    title = "Colombo: 12-week MASE by training window",
+    subtitle = "Forecast evaluation: weeks 1–12 of 2026"
+  ) +
+  theme_minimal() +
+  theme(
+    legend.position = "bottom",
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    strip.text = element_text(face = "bold")
+  )
+
+print(p1)
+
+
+top3 <- ok %>% group_by(model) %>% summarise(m = mean(MASE, na.rm = TRUE)) %>% slice_min(m, n = 3) %>% pull(model)
 p2 <- ggplot() +
   geom_line(data = distinct(fc, week, actual), aes(week, actual), linewidth = 1) +
   geom_line(data = fc %>% filter(model %in% c(top3, "auto_arima_fourier", "snaive")),

@@ -582,8 +582,8 @@ all_plots
 ::: {.column width="50%"}
 
 #### Classical Statistical Models
-- Naïve
-- Seasonal Naïve (SNaïve)
+- Naïve/ Seasonal Naïve (SNaïve)
+- SARIMA 
 - Dynamic Harmonic Regression
 - Exponential Smoothing (ETS)
 - TBATS
@@ -755,6 +755,7 @@ p3
 # {background-image="colombo_expanding_window2.png" background-size="contain"}
 
 # {background-image="training_windows_2_to_10_years_test_2026.png" background-size="contain"}
+
 
 #  {.full-slide-statement} 
 Some time series test your patience before your models.
